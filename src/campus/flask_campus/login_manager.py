@@ -358,7 +358,19 @@ class OAuthLoginManager:
             """Redirect signed-out users to sign-in, else run the view."""
             if not hasattr(flask.g, "user") or flask.g.user is None:
                 return flask.redirect(
-                    flask.url_for('auth.login', next=flask.request.path)
+                    # script_root-aware: behind campus-gateway the
+                    # PrefixFix moves X-Forwarded-Prefix into
+                    # SCRIPT_NAME, so request.path is the
+                    # namespace-stripped path (/connect) while url_for
+                    # emits the namespaced login URL (/classroom/login).
+                    # A stripped next= sent the post-login redirect to a
+                    # gateway-root path that 404s (live 2026-12-01:
+                    # /classroom/connect -> /login?next=/connect ->
+                    # /connect 404).
+                    flask.url_for(
+                        'auth.login',
+                        next=flask.request.script_root + flask.request.path,
+                    )
                 )
             return view(*args, **kwargs)
         return wrapped_view
@@ -391,7 +403,11 @@ class OAuthLoginManager:
                 user = getattr(flask.g, "user", None)
                 if user is None:
                     return flask.redirect(
-                        flask.url_for('auth.login', next=flask.request.path)
+                        # script_root-aware next= — see login_required.
+                        flask.url_for(
+                            'auth.login',
+                            next=flask.request.script_root + flask.request.path,
+                        )
                     )
                 user_id = getattr(user, "id", None)
                 if not user_id:
