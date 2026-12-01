@@ -1,4 +1,8 @@
-# Changelog
+## 0.2.10 — 2026-12-01
+
+Dependency cascade: pins campus-common v0.5.2 + campus-model v0.2.8 +
+campus-api-python v0.11.4 (campus-common#13 release train). No code
+changes.
 ## Unreleased
 
 **Do-not-combine guard for `login_prefix` (flask-campus#50)**:
