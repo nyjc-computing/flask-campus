@@ -41,6 +41,9 @@ def send_to_classroom(assignment_id: str): ...
   (`unpack_request`, `validate_json_response`, ...), request/response
   types, and the OpenAPI generator core. See the
   [reference](reference/glue.md).
+- **[Gateway namespaces](prefix.md)** — `X-Forwarded-Prefix` →
+  `SCRIPT_NAME` mounting (PrefixFix): root-first apps under a
+  path-dispatching gateway, zero per-app configuration.
 
 Import paths are identical to the pre-split monorepo — the portions
 merge at import time. Span ingest, trace queries, and audit API-key
@@ -63,5 +66,6 @@ management ship with the
 |---|---|
 | wire up login and gated views | [Getting started](getting-started.md) |
 | understand sessions, `g.user`, circles | [Login & sessions](login.md) |
+| mount behind campus-gateway | [Gateway namespaces](prefix.md) |
 | capture audit spans and journeys | [Audit middleware](audit.md) |
 | look up any function | [Reference](reference/login-manager.md) |

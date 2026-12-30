@@ -72,7 +72,10 @@ foreign path-dispatching proxy that does not set
 `X-Forwarded-Prefix`, or a standalone deployment that wants a
 namespaced auth surface on its own origin.
 
-Normative spec: [URL namespacing](https://github.com/nyjc-computing/campus/blob/weekly/docs/url-namespacing.md).
+The mechanism in full — the mount problem, PrefixFix semantics, trust
+model, first-party usage matrix, gateway pairing:
+[Gateway namespaces & mounting](prefix.md). Normative spec:
+[URL namespacing](https://github.com/nyjc-computing/campus/blob/weekly/docs/url-namespacing.md).
 
 ## Journeys on login flows
 

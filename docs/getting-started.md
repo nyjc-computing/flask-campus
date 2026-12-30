@@ -80,5 +80,6 @@ protection for data.
 ## Next steps
 
 - [Login & sessions](login.md) — the full login lifecycle
+- [Gateway namespaces](prefix.md) — mounting behind campus-gateway
 - [Audit middleware](audit.md) — spans and journeys
 - [Reference](reference/login-manager.md) — every public name

@@ -2,9 +2,10 @@
 
 The Flask consumer layer for Campus apps, shipped as a PEP 420 namespace
 portion: `campus/flask_campus` — request/response glue, login/session
-context (`OAuthLoginManager`), trace/journey propagation, the audit
-middleware (`campus.flask_campus.audit`: tracing + journeys), `@journey`,
-and the OpenAPI generator core.
+context (`OAuthLoginManager`), gateway subpath mounting (PrefixFix:
+`X-Forwarded-Prefix` → `SCRIPT_NAME`), trace/journey propagation, the
+audit middleware (`campus.flask_campus.audit`: tracing + journeys),
+`@journey`, and the OpenAPI generator core.
 
 User-facing documentation lives at
 <https://nyjc-computing.github.io/flask-campus/> (built from `docs/` —
