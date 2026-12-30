@@ -1,9 +1,32 @@
+## Unreleased
+
+**Docs: gateway-namespacing guide (flask-campus#58)**: new
+`docs/prefix.md` — the mount problem (HTTP has no `SCRIPT_NAME` wire
+field), PrefixFix semantics and trust model, the fc#47/#50/#53/#57
+lineage, the first-party usage matrix, and the campus-gateway
+deployment pairing. Linked from the landing page, login guide,
+getting-started, and nav. This release also backfills the CHANGELOG:
+the 0.2.9–0.2.11 releases below were never recorded.
+
+## 0.2.11 — 2026-12-01
+
+**Namespace-aware login `next=` behind the gateway (flask-campus#57)**:
+`login_required` / `circle_member_required` prefix the stored
+post-login target with `request.script_root`. Behind campus-gateway
+PrefixFix moves the namespace into `SCRIPT_NAME`, so the bare stripped
+path previously landed post-login visitors on gateway-root paths that
+404 (live 2026-12-01: `/classroom/connect` bounced through
+`/classroom/login?next=/connect` and finished sign-in on `/connect`).
+Standalone (origin) deployments are unchanged: empty `script_root` →
+identical `next=`.
+
 ## 0.2.10 — 2026-12-01
 
 Dependency cascade: pins campus-common v0.5.2 + campus-model v0.2.8 +
 campus-api-python v0.11.4 (campus-common#13 release train). No code
 changes.
-## Unreleased
+
+## 0.2.9 — 2026-11-27
 
 **Do-not-combine guard for `login_prefix` (flask-campus#50)**:
 constructing `OAuthLoginManager` with `login_prefix` set now emits a
@@ -16,6 +39,8 @@ campus#1319). The `login_prefix` docstring is corrected accordingly: it
 previously recommended the argument for "a deployment behind a
 path-dispatching gateway", contradicting the spec rendered into the
 API reference.
+
+Also pins campus-api-python v0.11.3 (#54 cascade).
 
 ## 0.2.8 — 2026-11-26
 
